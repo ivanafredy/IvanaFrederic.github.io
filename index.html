@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan — Engineering Artificial Intelligence</title>
+<meta name="description" content="Portfolio of Ivan, MS student in Engineering Artificial Intelligence at Stony Brook University. Research in explainable AI, biomedical imaging, and signal processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEF1EC;
+    --paper-raised: #F7F8F5;
+    --ink: #12181B;
+    --ink-soft: #4B565A;
+    --navy: #131E27;
+    --navy-soft: #1C2B37;
+    --teal: #1E7A72;
+    --teal-bright: #2AA79A;
+    --amber: #D9A441;
+    --line: #D6DAD1;
+    --line-dark: #2C3A44;
+
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(238,241,236,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .nav-mark{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-mark .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal-bright);
+    box-shadow: 0 0 0 3px rgba(42,167,154,0.18);
+  }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a{
+    color: var(--ink-soft);
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    height:1px;
+    background: var(--teal-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-links a:hover::after{ transform: scaleX(1); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 108px 32px 96px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner{
+    max-width: 1120px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 28px; height: 1px;
+    background: var(--teal);
+  }
+  h1.hero-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+  h1.hero-title .accent{ color: var(--teal); }
+  .hero-lede{
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin-bottom: 34px;
+  }
+  .hero-cta{
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    padding: 13px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--ink);
+    transition: all 0.2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+  }
+  .btn-solid{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-solid:hover{ background: var(--teal); border-color: var(--teal); }
+  .btn-ghost{
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  .hero-meta{
+    margin-top: 40px;
+    display:flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+  .hero-meta span{ display:block; }
+  .hero-meta strong{
+    display:block;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-family: var(--body);
+    font-weight: 600;
+  }
+
+  /* signal visual */
+  .signal-box{
+    position: relative;
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 28px 22px;
+    box-shadow: 0 30px 60px -30px rgba(19,30,39,0.5);
+  }
+  .signal-box .scope-label{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #8FA5AE;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display:flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .signal-box svg{ width:100%; height:auto; display:block; }
+  .scope-caption{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #6D848D;
+    margin-top: 14px;
+    display:flex;
+    justify-content: space-between;
+  }
+
+  .signal-path{
+    fill:none;
+    stroke: var(--teal-bright);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px rgba(42,167,154,0.35));
+  }
+  .signal-path-2{
+    fill:none;
+    stroke: var(--amber);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+  .signal-dot{ fill: var(--amber); }
+
+  @keyframes dash{
+    to{ stroke-dashoffset: 0; }
+  }
+  .draw{
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: dash 2.4s ease forwards;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    padding: 88px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .section-tag{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  h2.section-title{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.01em;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* waveform divider */
+  .divider{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .divider svg{ width:100%; height: 28px; display:block; }
+  .divider path{
+    fill:none;
+    stroke: var(--line);
+    stroke-width: 1.4;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 64px;
+  }
+  .about-copy p{
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+    max-width: 58ch;
+  }
+  .about-copy strong{ color: var(--ink); font-weight: 600; }
+
+  .about-facts{
+    display:flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .fact{
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    display:flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fact .k{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .fact .v{
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* ---------- RESEARCH / PROJECTS ---------- */
+  .card-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .card{
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 30px 28px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .card:hover{
+    border-color: var(--teal-bright);
+    transform: translateY(-2px);
+  }
+  .card-tag{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    display:block;
+  }
+  .card h3{
+    font-family: var(--display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .card p{
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    margin-bottom: 16px;
+  }
+  .card-tools{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .skill-col h4{
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .skill-row:last-child{ border-bottom:none; }
+  .skill-row .bars{
+    display:flex;
+    gap: 3px;
+  }
+  .skill-row .bars i{
+    width: 5px; height: 12px;
+    background: var(--line);
+    display:block;
+    border-radius: 1px;
+  }
+  .skill-row .bars i.on{ background: var(--teal-bright); }
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .pub:first-child{ padding-top:0; }
+  .pub-left{ flex:1; min-width: 260px; }
+  .pub-venue{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .pub h3{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+  }
+  .pub p{ color: var(--ink-soft); font-size: 0.9rem; }
+  .pub-status{
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-year{
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--teal);
+  }
+  .edu-item h3{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .edu-item p{ color: var(--ink-soft); font-size: 0.92rem; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background: var(--navy);
+    color: #C9D3D6;
+    padding: 88px 32px 40px;
+  }
+  .footer-inner{
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .footer-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  footer h2{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: #F3F5F1;
+    max-width: 14ch;
+    letter-spacing: -0.01em;
+  }
+  .footer-note{
+    color: #8FA5AE;
+    font-size: 0.92rem;
+    max-width: 34ch;
+  }
+  .contact-links{
+    display:flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+  .contact-links a{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    padding: 12px 20px;
+    border: 1px solid var(--line-dark);
+    border-radius: 3px;
+    color: #E3E8E4;
+    transition: all 0.2s ease;
+  }
+  .contact-links a:hover{
+    border-color: var(--teal-bright);
+    color: var(--teal-bright);
+  }
+  .footer-bottom{
+    display:flex;
+    justify-content: space-between;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-dark);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #5F757E;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .hero-inner{ grid-template-columns: 1fr; }
+    .about-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .card-grid{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .edu-item{ grid-template-columns: 1fr; gap: 6px; }
+    .pub{ flex-direction: column; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--teal-bright);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark"><span class="dot"></span> IVAN</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">MS · Engineering Artificial Intelligence · Stony Brook University</p>
+      <h1 class="hero-title">Turning noisy signals into <span class="accent">explainable</span> intelligence.</h1>
+      <p class="hero-lede">I'm Ivan — an incoming graduate researcher working across explainable AI, biomedical imaging, and signal processing. My focus is building models that are not just accurate, but trustworthy enough for the people who have to act on their output.</p>
+      <div class="hero-cta">
+        <a href="#research" class="btn btn-solid">View research →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>IEEE Xplore</strong>INSPECT 2025 publication</span>
+        <span><strong>IEEE</strong>Student Member</span>
+        <span><strong>Amrita → Stony Brook</strong>B.Tech → M.S.</span>
+      </div>
+    </div>
+
+    <div class="signal-box">
+      <div class="scope-label"><span>CH1 — raw signal</span><span>CH2 — model attribution</span></div>
+      <svg viewBox="0 0 400 180" aria-label="Illustrative waveform transforming into a model attribution trace">
+        <line x1="0" y1="45" x2="400" y2="45" stroke="#233642" stroke-width="1"/>
+        <line x1="0" y1="90" x2="400" y2="90" stroke="#233642" stroke-width="1"/>
+        <line x1="0" y1="135" x2="400" y2="135" stroke="#233642" stroke-width="1"/>
+        <path class="signal-path draw" d="M0,90 C15,40 30,140 45,90 C60,40 75,140 90,90 C105,55 120,125 135,90 Q160,60 180,90 C200,120 220,40 240,90 C255,120 270,60 285,90 C300,110 315,70 330,90 C345,100 360,80 375,90 L400,90"/>
+        <path class="signal-path-2 draw" d="M0,135 L20,135 L20,120 L40,120 L40,145 L60,145 L60,100 L80,100 L80,150 L100,150 L100,110 L120,110 L120,130 L140,130 L140,90 L160,90 L160,140 L180,140 L180,115 L200,115 L200,150 L220,150 L220,95 L240,95 L240,135 L260,135 L260,120 L280,120 L280,145 L300,145 L300,105 L320,105 L320,140 L340,140 L340,120 L360,120 L360,150 L380,150 L380,130 L400,130"/>
+        <circle class="signal-dot" cx="180" cy="90" r="3.5"/>
+        <circle class="signal-dot" cx="285" cy="90" r="3.5"/>
+      </svg>
+      <div class="scope-caption"><span>DSP · GNU Radio</span><span>XAI · SHAP / LIME</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1056 28" preserveAspectRatio="none"><path d="M0,14 L120,14 L135,4 L150,24 L165,14 L1056,14"/></svg>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">About</p>
+        <h2 class="section-title">Engineer first, researcher by way of curiosity.</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>I'm starting my Master's in <strong>Engineering Artificial Intelligence</strong> at Stony Brook University, after finishing my undergraduate degree in Computer and Communication Engineering at Amrita School of Engineering. My work sits at the intersection of <strong>explainable AI</strong>, <strong>biomedical image analysis</strong>, and <strong>digital signal processing</strong> — I'm interested in models that clinicians and researchers can actually trust, not just benchmark well.</p>
+        <p>That's shown up in projects ranging from SHAP/LIME-based intrusion detection systems to diffusion-model-based synthetic data generation for biomedical segmentation tasks. Longer term, I want to work on interpretable AI systems for neuroscience and precision healthcare — the kind of work where an explanation is as important as a prediction.</p>
+        <p>Outside the lab, I bring the same structure to how I lead: I've coordinated events and led teams in community and volunteer settings, and I care about clear, honest communication over polish for its own sake.</p>
+      </div>
+      <div class="about-facts reveal">
+        <div class="fact"><span class="k">Based in</span><span class="v">Stony Brook, NY</span></div>
+        <div class="fact"><span class="k">Program</span><span class="v">M.S. Engineering Artificial Intelligence</span></div>
+        <div class="fact"><span class="k">Coursework</span><span class="v">Stochastic Systems · ML Systems</span></div>
+        <div class="fact"><span class="k">Research interests</span><span class="v">XAI · Biomedical Imaging · DSP</span></div>
+        <div class="fact"><span class="k">ORCID</span><span class="v">0009-0004-2806-1152</span></div>
+        <div class="fact"><span class="k">Status</span><span class="v">Open to on-campus & research roles</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1056 28" preserveAspectRatio="none"><path d="M0,14 L400,14 L415,6 L430,22 L445,14 L1056,14"/></svg>
+</div>
+
+<section id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Research & Projects</p>
+        <h2 class="section-title">Selected work</h2>
+      </div>
+    </div>
+    <div class="card-grid">
+
+      <div class="card reveal">
+        <span class="card-tag">Explainable AI</span>
+        <h3>XAI-based cloud intrusion detection</h3>
+        <p>A detection pipeline combining a random forest classifier with cuckoo search optimization, explained end-to-end using SHAP and LIME so flagged intrusions come with a human-readable reason, not just a score.</p>
+        <div class="card-tools">
+          <span class="pill">SHAP</span>
+          <span class="pill">LIME</span>
+          <span class="pill">Random Forest</span>
+          <span class="pill">Python</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <span class="card-tag">Biomedical Imaging</span>
+        <h3>Biomedical image segmentation</h3>
+        <p>Segmentation work on biomedical imaging data, evaluating architectures for accuracy and reliability in settings where a missed boundary has real downstream consequences.</p>
+        <div class="card-tools">
+          <span class="pill">Python</span>
+          <span class="pill">Deep Learning</span>
+          <span class="pill">Computer Vision</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <span class="card-tag">Generative Modeling</span>
+        <h3>Synthetic data via diffusion models</h3>
+        <p>Using diffusion models to generate synthetic biomedical data, aimed at easing the data scarcity that limits a lot of medical imaging research.</p>
+        <div class="card-tools">
+          <span class="pill">Diffusion Models</span>
+          <span class="pill">Python</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <span class="card-tag">Signal Processing</span>
+        <h3>Digital signal processing</h3>
+        <p>Hands-on DSP work spanning signal capture, filtering, and analysis — the foundation that carries through into how I think about noisy, real-world model inputs.</p>
+        <div class="card-tools">
+          <span class="pill">GNU Radio</span>
+          <span class="pill">MATLAB</span>
+          <span class="pill">Wireshark</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1056 28" preserveAspectRatio="none"><path d="M0,14 L620,14 L635,4 L650,24 L665,14 L1056,14"/></svg>
+</div>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Skills</p>
+        <h2 class="section-title">Tools I build with</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col reveal">
+        <h4>Programming</h4>
+        <div class="skill-row"><span>Python</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="skill-row"><span>MATLAB</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Engineering Tools</h4>
+        <div class="skill-row"><span>LabVIEW</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="skill-row"><span>GNU Radio</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="skill-row"><span>Wireshark</span><span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="skill-row"><span>AutoCAD</span><span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        <div class="skill-row"><span>Ansys HFSS</span><span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Domains</h4>
+        <div class="skill-row"><span>Explainable AI</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="skill-row"><span>Biomedical Imaging</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="skill-row"><span>Signal Processing</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1056 28" preserveAspectRatio="none"><path d="M0,14 L200,14 L215,6 L230,22 L245,14 L1056,14"/></svg>
+</div>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Publications</p>
+        <h2 class="section-title">Papers & manuscripts</h2>
+      </div>
+    </div>
+
+    <div class="pub reveal">
+      <div class="pub-left">
+        <p class="pub-venue">IEEE Xplore · INSPECT 2025</p>
+        <h3>Explainable intrusion detection with SHAP and LIME</h3>
+        <p>Conference paper on interpretable machine learning applied to cloud intrusion detection.</p>
+      </div>
+      <span class="pub-status">Published</span>
+    </div>
+
+    <div class="pub reveal">
+      <div class="pub-left">
+        <p class="pub-venue">Journal manuscript</p>
+        <h3>Extended work on explainable, optimized intrusion detection</h3>
+        <p>Journal-length extension of the conference work, currently in progress.</p>
+      </div>
+      <span class="pub-status">In progress</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 1056 28" preserveAspectRatio="none"><path d="M0,14 L850,14 L865,4 L880,24 L895,14 L1056,14"/></svg>
+</div>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-tag">Education</p>
+        <h2 class="section-title">Academic path</h2>
+      </div>
+    </div>
+
+    <div class="edu-item reveal">
+      <span class="edu-year">2026 — present</span>
+      <div>
+        <h3>M.S., Engineering Artificial Intelligence</h3>
+        <p>Stony Brook University. Coursework includes Stochastic Systems (ESE 503), ESE 525, and ESE 577.</p>
+      </div>
+    </div>
+
+    <div class="edu-item reveal">
+      <span class="edu-year">2022 — 2026</span>
+      <div>
+        <h3>B.Tech, Computer and Communication Engineering</h3>
+        <p>Amrita School of Engineering, Coimbatore. CGPA 8.32/10.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-head">
+      <h2>Let's talk research, roles, or collaboration.</h2>
+      <p class="footer-note">I'm currently looking for on-campus and research opportunities at Stony Brook, and open to conversations about ML/AI roles in healthcare.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:your.email@stonybrook.edu">Email — [add your SBU email]</a>
+      <a href="#">LinkedIn — [add link]</a>
+      <a href="#">GitHub — [add link]</a>
+      <a href="https://orcid.org/0009-0004-2806-1152">ORCID ↗</a>
+      <a href="#">Resume (PDF) — [add link]</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ivan. Built with care.</span>
+      <span>Stony Brook, NY</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
